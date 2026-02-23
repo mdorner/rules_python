@@ -103,6 +103,8 @@ def python_register_toolchains(
     # dict[str repo name, tuple[str, platform_info]]
     impl_repos = {}
     for platform, platform_info in platforms.items():
+        if python_version not in tool_versions:
+            return None
         sha256 = tool_versions[python_version]["sha256"].get(platform, None)
         if not sha256:
             continue
